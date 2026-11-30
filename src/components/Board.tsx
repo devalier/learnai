@@ -7,6 +7,7 @@ import RateThumbs from "./RateThumbs";
 import ExerciseWorkspace from "./ExerciseWorkspace";
 import { exerciseFor } from "@/lib/exercises";
 import { resourceKey } from "@/lib/resourcekey";
+import YouPrompt from "./YouPrompt";
 
 export type BoardResource = {
   id: string;
@@ -60,17 +61,24 @@ export default function Board({
   initialResources,
   isAuthed,
   firstName,
+  openCode,
+  fromYou,
 }: {
   course: BoardCourse;
   initialModules: string[];
   initialResources: string[];
   isAuthed: boolean;
   firstName: string | null;
+  /** open this module's drawer on arrival (a link from the You page) */
+  openCode?: string | null;
+  fromYou?: boolean;
 }) {
   const router = useRouter();
   const [doneMods, setDoneMods] = useState<Set<string>>(new Set(initialModules));
   const [doneRes, setDoneRes] = useState<Set<string>>(new Set(initialResources));
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(
+    () => (openCode ? course.sections.flatMap((s) => s.modules).find((m) => m.code === openCode)?.id ?? null : null)
+  );
   const [openEx, setOpenEx] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -170,6 +178,8 @@ export default function Board({
 
   return (
     <>
+      <YouPrompt />
+
       {/* HERO */}
       <section className="hero">
         <div>
@@ -317,6 +327,7 @@ export default function Board({
           <aside className="drawer" role="dialog" aria-modal="true">
             <div className="drawer-head">
               <button className="drawer-close" onClick={() => setOpenId(null)} aria-label="Close">✕</button>
+              {fromYou && <a href="/you" className="drawer-back">← Back to your journeys</a>}
               {openMod.code && <div className="code">{openMod.code}</div>}
               <h3>{openMod.title}</h3>
               <div className="meta">

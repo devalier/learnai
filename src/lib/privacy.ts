@@ -102,7 +102,7 @@ export async function exportUserData(userId: string) {
     select: {
       id: true, email: true, name: true, role: true, presenceOptIn: true,
       ageConfirmedAt: true, termsAcceptedAt: true, termsVersion: true, createdAt: true,
-      lastLoginAt: true, lastSeenAt: true, loginCount: true,
+      lastLoginAt: true, lastSeenAt: true, loginCount: true, youAnswers: true, youAnsweredAt: true,
       progress: { select: { moduleId: true, resourceId: true, completed: true, basis: true, updatedAt: true } },
       worksheets: { select: { exerciseCode: true, values: true, days: true, createdAt: true, updatedAt: true } },
       holdings: {

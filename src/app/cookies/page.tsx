@@ -26,7 +26,9 @@ export default function Cookies() {
         dismiss it, and it does not come back. To remember that you dismissed it, your browser keeps a note on your
         own device (not a cookie, and it never leaves your device). Likewise, if you use a worksheet on an exercise,
         what you type is kept in your browser on your own device so it is there when you come back. It is never sent to
-        us, and clearing your browser data removes it.
+        us, and clearing your browser data removes it. The same goes for your answers to the five
+        &ldquo;You&rdquo; questions when you are not signed in: they stay on your device, and &ldquo;Forget them&rdquo; on
+        the You page, or clearing your browser data, removes them.
       </p>
       <h2>Can I opt out?</h2>
       <p>

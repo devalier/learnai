@@ -31,6 +31,7 @@ export default function TopBar({ session }: { session: SessionPayload | null }) 
           <span className="brand-sub">part of learn · social graph learning</span>
         </Link>
         <div className="spacer" />
+        <Link href="/you" className="navlink">You</Link>
         <Link href="/" className="navlink">The List</Link>
         <Link href="/map" className="navlink">The Map</Link>
         <Link href="/#sources" className="navlink hide-sm">Sources</Link>
