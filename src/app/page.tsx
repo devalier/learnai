@@ -9,7 +9,8 @@ import { aiStatus } from "@/lib/aisettings";
 
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ m?: string; from?: string }> }) {
+  const { m, from } = await searchParams;
   const session = await getSession();
   const course = await getPrimaryCourse();
   // The Mistral credit only while Mistral is the AI actually in use.
@@ -51,6 +52,8 @@ export default async function Home() {
             initialResources={doneResources}
             isAuthed={!!session}
             firstName={session ? session.name.split(" ")[0] : null}
+            openCode={typeof m === "string" ? m.slice(0, 32) : null}
+            fromYou={from === "you"}
           />
         )}
 

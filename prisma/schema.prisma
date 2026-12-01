@@ -35,6 +35,10 @@ model User {
   lastLoginAt   DateTime?
   lastSeenAt    DateTime?
   loginCount    Int             @default(0)
+  /// The "You" diagnostic: the learner's five answers (see src/lib/journeys.ts).
+  /// Null until they take it. Their type and journeys are derived, never stored.
+  youAnswers    Json?
+  youAnsweredAt DateTime?
   createdAt     DateTime        @default(now())
   consents      ConsentRecord[]
   questions     Question[]

@@ -48,6 +48,14 @@ export default async function Privacy() {
             <td>Your consent, given by pressing the button. You can remove the copy at any time</td>
           </tr>
           <tr>
+            <td>
+              Your five answers in the &ldquo;You&rdquo; questions (how you feel about AI, your kind of work, your goal,
+              your main worry, your weekly time). Kept on your account if you are signed in, otherwise only in your browser
+            </td>
+            <td>Choosing and ordering the learning journeys we suggest to you</td>
+            <td>Contract. &ldquo;Forget them&rdquo; on the You page deletes them at any time</td>
+          </tr>
+          <tr>
             <td>Confirmation that you are {MIN_AGE}+, acceptance of the Terms and when</td>
             <td>Proof you met our age rule and agreed to the Terms</td>
             <td>Legitimate interest (running the service lawfully)</td>
